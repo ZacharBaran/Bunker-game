@@ -88,7 +88,6 @@ export function SummaryTable({ players }) {
                 <td className={isOpened(player, 'BigInventory') ? 'cell-open' : 'cell-closed'} style={cellBorderStyle}>
                   {isOpened(player, 'BigInventory') ? player.BigInventory : '🔒 Приховано'}
                 </td>
-                
               </tr>
             ))}
           </tbody>

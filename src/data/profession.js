@@ -149,7 +149,7 @@ export function generateProfession() {
 
   return {
     title: "Професія",
-    name: prof.name, // 👈 Тільки назва (наприклад "Лікар"), без стажу!
+    name: prof.name,
     description: prof.desc,
   };
 }

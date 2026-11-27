@@ -140,11 +140,11 @@ export default function App() {
 
       const disasterData = generateDisasterAndBunker(roomData.connectedPlayers.length);
 
-      const actionCards = generateActionCards() || {};
 
       // Генеруємо картки і гарантуємо, що жодне поле не буде undefined
       const generatedCards = roomData.connectedPlayers.map((player) => {
         const raceDetails = generateRaceSexAge() || {};
+        const playerCards = generateActionCards() || {};
         return {
           id: player.id || 1,
           nickname: player.nickname || 'Гравець',
@@ -160,18 +160,18 @@ export default function App() {
           DopInfo: generateDopInfo() || 'Немає',
           knowledge: getRandomKnowledge(),
           BigInventory: getRandombigItem(),
-          actionCard1: actionCards.actionCard1,
-          actionCard2: actionCards.actionCard2,
+          actionCard1: playerCards.actionCard1,
+          actionCard2: playerCards.actionCard2,
           openedTraits: ['empty'], // Використовуємо початкове значення масиву
         };
       });
 
-      // Оновлюємо стан у Firebase
       await update(ref(db, `lobbies/${lobbyCode}`), {
-        status: 'playing',
-        disaster: disasterData,
-        players: generatedCards
-      });
+  status: 'playing',
+  disaster: disasterData,
+  connectedPlayers: generatedCards,
+  players: generatedCards        
+});
 
     } catch (error) {
       console.error("Помилка старту гри:", error);
@@ -297,6 +297,7 @@ const handleCloseSurvivalModal = () => {
     survivalResult: null
   });
 };
+  
   
 const [isCheckModalOpen, setIsCheckModalOpen] = useState(false);
   const connectedPlayers = roomData?.connectedPlayers || [];

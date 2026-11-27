@@ -3,7 +3,7 @@ export function ActionCardsTable({ players }) {
     <div style={{ marginTop: '30px' }}>
       <h2 style={{ color: '#0d6efd' }}>🎯 Зведена таблиця Карток Дій</h2>
       <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: '#ffffff', boxShadox: '0 2px 8px rgba(0,0,0,0.1)' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
           <thead>
             <tr style={{ backgroundColor: '#212529', color: '#fff' }}>
               <th style={{ padding: '12px', border: '1px solid #000000' }}>Гравець</th>
@@ -12,15 +12,15 @@ export function ActionCardsTable({ players }) {
             </tr>
           </thead>
           <tbody>
-            {players.map((p) => {
+            {players?.map((p) => {
               const isAct1Opened = p.openedTraits?.includes('actionCard1');
               const isAct2Opened = p.openedTraits?.includes('actionCard2');
 
               return (
                 <tr key={p.id} style={{ textAlign: 'center' }}>
                   <td style={{ padding: '10px', backgroundColor: 'rgba(33, 37, 41, 0.85)', border: '1px solid #495057', fontWeight: 'bold', color: '#ffffff' }}>
-  {p.nickname}
-</td>
+                    {p.nickname}
+                  </td>
                   
                   {/* Поле Картки Дії 1 */}
                   <td style={{ 
