@@ -218,9 +218,7 @@ export function generateDisasterAndBunker(totalPlayers) {
   }
   const totalSpaces = Math.floor(totalPlayers / 2);
 
-  const itemsList = [...additionalItems]
-    .map((item) => `<li>${item}</li>`)
-    .join("");
+  const itemsList = [...additionalItems];
 
   return {
     disasterImage: disaster.image,

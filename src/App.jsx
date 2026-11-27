@@ -427,7 +427,12 @@ const [isCheckModalOpen, setIsCheckModalOpen] = useState(false);
                   <p><strong>Час перебування:</strong> {disaster.staytime}</p>
                   <hr />
                   <h3>🎒 Інвентар Бункера:</h3>
-                  <ul dangerouslySetInnerHTML={{ __html: disaster.inventory }} />
+                  <ul>
+  {Array.isArray(disaster.inventory) &&
+    disaster.inventory.map((item, index) => (
+      <li key={index}>{item}</li>
+    ))}
+</ul>
                 </div>
               )}
 
