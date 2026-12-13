@@ -658,7 +658,7 @@ const healthStatuses = [
 export function generateHealthStatus() {
   let randomhilht = Math.floor(Math.random() * 100) + 1;
   let selectedName;
-  if (randomhilht > 40) {
+  if (randomhilht > 20) {
     selectedName = `Здоровий`;
   } else {
     const randomIndex = Math.floor(Math.random() * healthStatuses.length);
